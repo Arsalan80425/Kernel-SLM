@@ -122,6 +122,15 @@ def render_markdown(
 
 An open-weight Small Language Model trained purely via **Verified Self-Distillation + Multi-Turn Self-Repair SFT + Dr. GRPO RLVR** on **isolated out-of-distribution workloads** (23 procedural PyTorch families + CSP Random Operator DAGs + decontaminated external modules) with real `nvcc`/Triton compilation and A100 TF32/BF16 CUDA Event timing feedback.
 
+- **Weights (Hugging Face):** [`Arsalan804/kernel-slm-qwen3-8b`](https://huggingface.co/Arsalan804/kernel-slm-qwen3-8b)
+- **Interactive Leaderboard:** [`results/leaderboard.html`](results/leaderboard.html) (open locally or host via GitHub Pages)
+
+![KernelBench-Verified Summary](assets/kernelbench_results.png)
+
+| A100 SM80 Pipeline | Anti-Hack AST & D1–D4 Gate | Generated CUDA C++ & L1 Lift |
+|---|---|---|
+| ![A100 SM80 Pipeline](assets/a100_architecture.png) | ![Anti-Hack Gate](assets/anti_hack_d1_d4.png) | ![CUDA Kernel and L1 Lift](assets/cuda_kernel_l1_lift.png) |
+
 ## Benchmark Results on `KernelBench-Verified` (NVIDIA A100 80GB PCIe)
 
 Evaluated strictly on held-out `eval/kernel_bench_verified` with **4-distribution anti-hack hidden tests (`D1–D4`)**, **TF32 (`torch.set_float32_matmul_precision("high")`)** and **BF16** baselines, and **excluded degenerate tasks `{{2: {{23, 80, 83}}}}`**.
