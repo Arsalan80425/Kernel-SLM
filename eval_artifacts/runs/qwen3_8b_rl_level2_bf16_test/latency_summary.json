@@ -1,0 +1,9 @@
+{
+  "run_name": "qwen3_8b_rl_level2_bf16_test",
+  "num_queries": 500,
+  "gen_wall_s": 269.67,
+  "mean_gen_s": 2.697,
+  "mean_tokens": 1800.0,
+  "p50_tokens": 1792,
+  "p95_tokens": 2560
+}

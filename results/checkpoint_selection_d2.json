@@ -1,0 +1,81 @@
+{
+  "best_checkpoint": "checkpoint-15",
+  "best_score": 0.7014,
+  "candidates": {
+    "final_merged_last": {
+      "best_mode": "direct",
+      "score": 0.6815,
+      "compiled_rate": 0.9,
+      "correct_rate": 0.1667,
+      "fast_p_rate": 0.1667,
+      "mean_speedup_correct": 2.6472,
+      "latency": {
+        "gen_wall_s": 13.06,
+        "mean_gen_s": 0.218,
+        "mean_tokens": 498.1,
+        "p50_tokens": 476,
+        "p95_tokens": 619
+      }
+    },
+    "checkpoint-15": {
+      "best_mode": "think",
+      "score": 0.7014,
+      "compiled_rate": 0.9,
+      "correct_rate": 0.1667,
+      "fast_p_rate": 0.1667,
+      "mean_speedup_correct": 2.8465,
+      "latency": {
+        "gen_wall_s": 40.91,
+        "mean_gen_s": 0.682,
+        "mean_tokens": 1045.5,
+        "p50_tokens": 971,
+        "p95_tokens": 1673
+      }
+    },
+    "checkpoint-30": {
+      "best_mode": "think",
+      "score": 0.7008,
+      "compiled_rate": 0.8833,
+      "correct_rate": 0.1667,
+      "fast_p_rate": 0.1667,
+      "mean_speedup_correct": 2.8406,
+      "latency": {
+        "gen_wall_s": 41.5,
+        "mean_gen_s": 0.692,
+        "mean_tokens": 1084.2,
+        "p50_tokens": 1008,
+        "p95_tokens": 1698
+      }
+    },
+    "checkpoint-45": {
+      "best_mode": "think",
+      "score": 0.6795,
+      "compiled_rate": 0.9,
+      "correct_rate": 0.1667,
+      "fast_p_rate": 0.1667,
+      "mean_speedup_correct": 2.6272,
+      "latency": {
+        "gen_wall_s": 34.74,
+        "mean_gen_s": 0.579,
+        "mean_tokens": 1023.8,
+        "p50_tokens": 1011,
+        "p95_tokens": 1313
+      }
+    },
+    "checkpoint-50": {
+      "best_mode": "think",
+      "score": 0.6019,
+      "compiled_rate": 0.8833,
+      "correct_rate": 0.1333,
+      "fast_p_rate": 0.1333,
+      "mean_speedup_correct": 2.6866,
+      "latency": {
+        "gen_wall_s": 41.13,
+        "mean_gen_s": 0.686,
+        "mean_tokens": 1049.7,
+        "p50_tokens": 990,
+        "p95_tokens": 1714
+      }
+    }
+  }
+}

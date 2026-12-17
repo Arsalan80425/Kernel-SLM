@@ -1,0 +1,35 @@
+{
+  "name": "video",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "prepareEvidence": "python prepare_evidence.py",
+    "audio": "python make_audio.py",
+    "check": "tsc --noEmit",
+    "studio": "remotion studio src/index.ts",
+    "render": "npm run prepareEvidence && npm run audio && npm run check && npm run picture && npm run mux",
+    "picture": "remotion render src/index.ts KernelSlmLaunch out/launch-picture.mp4 --codec=h264 --gl=angle --muted",
+    "mux": "remotion ffmpeg -v error -y -i out/launch-picture.mp4 -i public/soundtrack.wav -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 256k -t 52 -movflags +faststart ../results/kernel_slm_launch.mp4",
+    "mux:music": "remotion ffmpeg -v error -y -i out/launch-picture.mp4 -i out/music-only.wav -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 256k -t 52 -movflags +faststart ../results/kernel_slm_launch_music_only.mp4"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@fontsource/inter": "5.3.2",
+    "@fontsource/jetbrains-mono": "5.3.1",
+    "@fontsource/newsreader": "5.3.1",
+    "@react-three/fiber": "9.3.0",
+    "@remotion/cli": "^4.0.405",
+    "@remotion/google-fonts": "^4.0.405",
+    "@types/react": "^19.0.0",
+    "@types/three": "0.180.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "remotion": "^4.0.405",
+    "three": "0.180.0",
+    "typescript": "^5.7.3"
+  }
+}

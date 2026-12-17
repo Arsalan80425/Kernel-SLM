@@ -1,0 +1,137 @@
+import torch
+import torch.nn as nn
+from torch.utils.cpp_extension import load_inline
+
+# CUDA kernel for 3D transposed convolution
+source = """
+#include <torch/extension.h>
+
+__global__ void conv_transpose3d_kernel(
+    const float* input,
+    float* output,
+    int batch_size,
+    int in_channels,
+    int out_channels,
+    int input_depth,
+    int input_height,
+    int input_width,
+    int kernel_size,
+    int stride,
+    int padding,
+    int dilation,
+    int output_depth,
+    int output_height,
+    int output_width
+) {
+    int idx = blockIdx.x * blockDim.x + threadIdx.x;
+    if (idx >= batch_size * out_channels * output_depth * output_height * output_width) return;
+
+    // Calculate output indices
+    int b = idx / (out_channels * output_depth * output_height * output_width);
+    int rem = idx % (out_channels * output_depth * output_height * output_width);
+    int c = rem / (output_depth * output_height * output_width);
+    rem = rem % (output_depth * output_height * output_width);
+    int d = rem / (output_height * output_width);
+    rem = rem % (output_height * output_width);
+    int h = rem / output_width;
+    int w = rem % output_width;
+
+    // Calculate input indices using transposed convolution formula
+    int input_d_start = d * stride - padding;
+    int input_h_start = h * stride - padding;
+    int input_w_start = w * stride - padding;
+
+    float sum = 0.0f;
+
+    // Iterate through kernel window
+    for (int kd = 0; kd < kernel_size; ++kd) {
+        int input_d = input_d_start + kd * dilation;
+        if (input_d < 0 || input_d >= input_depth) continue;
+
+        for (int kh = 0; kh < kernel_size; ++kh) {
+            int input_h = input_h_start + kh * dilation;
+            if (input_h < 0 || input_h >= input_height) continue;
+
+            for (int kw = 0; kw < kernel_size; ++kw) {
+                int input_w = input_w_start + kw * dilation;
+                if (input_w < 0 || input_w >= input_width) continue;
+
+                int input_idx = b * in_channels * input_depth * input_height * input_width +
+                                c * input_depth * input_height * input_width +
+                                input_d * input_height * input_width +
+                                input_h * input_width +
+                                input_w;
+
+                sum += input[input_idx];
+            }
+        }
+    }
+
+    output[idx] = sum;
+}
+
+torch::Tensor conv_transpose3d_cuda(
+    torch::Tensor input,
+    int kernel_size,
+    int stride,
+    int padding,
+    int dilation
+) {
+    int batch_size = input.size(0);
+    int in_channels = input.size(1);
+    int input_depth = input.size(2);
+    int input_height = input.size(3);
+    int input_width = input.size(4);
+
+    int output_depth = (input_depth + 2 * padding - dilation) / stride + 1;
+    int output_height = (input_height + 2 * padding - dilation) / stride + 1;
+    int output_width = (input_width + 2 * padding - dilation) / stride + 1;
+
+    auto output = torch::empty({batch_size, in_channels, output_depth, output_height, output_width}, input.options());
+
+    int total_elements = output.numel();
+    int block_size = 256;
+    int grid_size = (total_elements + block_size - 1) / block_size;
+
+    conv_transpose3d_kernel<<<grid_size, block_size>>>(
+        input.contiguous().data_ptr<float>(),
+        output.data_ptr<float>(),
+        batch_size,
+        in_channels,
+        in_channels,
+        input_depth,
+        input_height,
+        input_width,
+        kernel_size,
+        stride,
+        padding,
+        dilation,
+        output_depth,
+        output_height,
+        output_width
+    );
+
+    return output;
+}
+"""
+
+cpp_src = """
+torch::Tensor conv_transpose3d_cuda(torch::Tensor input, int kernel_size, int stride, int padding, int dilation);
+"""
+
+# Load the CUDA extension
+conv_transpose3d_extension = load_inline(
+    name='conv_transpose3d_extension',
+    cpp_sources=cpp_src,
+    cuda_sources=source,
+    functions=['conv_transpose3d_cuda'],
+    verbose=True,
+)
+
+class ModelNew(nn.Module):
+    def __init__(self, in_channels: int, out_channels: int, kernel_size: int, stride: int = 1, padding: int = 0, dilation: int = 1, bias: bool = False):
+        super().__init__()
+        self.conv_transpose3d = nn.ConvTranspose3d(in_channels, out_channels, kernel_size=(kernel_size, kernel_size, kernel_size), stride=stride, padding=padding, dilation=dilation, bias=bias)
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        return conv_transpose3d_extension.conv_transpose3d_cuda(x, self.conv_transpose3d.kernel_size[0], self.conv_transpose3d.stride[0], self.conv_transpose3d.padding[0], self.conv_transpose3d.dilation[0])

@@ -1,0 +1,54 @@
+import torch
+import torch.nn as nn
+from torch.utils.cpp_extension import load_inline
+
+# CUDA code for fused element-wise operations after ConvTranspose2d
+source = """
+#include <torch/extension.h>
+
+__global__ void fused_ops_kernel(const float* input, const float* bias, float scaling_factor, float* output, int num_elements) {
+    int idx = blockIdx.x * blockDim.x + threadIdx.x;
+    if (idx < num_elements) {
+        float val = input[idx] + bias[idx % bias_size];
+        val = fmaxf(0.0f, fminf(val, 1.0f));
+        val *= scaling_factor;
+        val = fmaxf(0.0f, fminf(val, 1.0f));
+        val /= scaling_factor;
+        output[idx] = val;
+    }
+}
+
+torch::Tensor fused_ops_cuda(torch::Tensor input, torch::Tensor bias, float scaling_factor) {
+    auto output = torch::empty_like(input);
+    int num_elements = input.numel();
+    int bias_size = bias.numel();
+    int block_size = 256;
+    int grid_size = (num_elements + block_size - 1) / block_size;
+    fused_ops_kernel<<<grid_size, block_size>>>(input.data_ptr<float>(), bias.data_ptr<float>(), scaling_factor, output.data_ptr<float>(), num_elements);
+    return output;
+}
+"""
+
+cpp_src = """
+torch::Tensor fused_ops_cuda(torch::Tensor input, torch::Tensor bias, float scaling_factor);
+"""
+
+# Load the CUDA extension
+fused_ops = load_inline(
+    name='fused_ops',
+    cpp_sources=cpp_src,
+    cuda_sources=source,
+    functions=['fused_ops_cuda'],
+    verbose=True,
+)
+
+class ModelNew(nn.Module):
+    def __init__(self, in_channels, out_channels, kernel_size, stride, padding, output_padding, bias_shape, scaling_factor):
+        super().__init__()
+        self.conv_transpose = nn.ConvTranspose2d(in_channels, out_channels, kernel_size, stride=stride, padding=padding, output_padding=output_padding)
+        self.bias = nn.Parameter(torch.randn(bias_shape))
+        self.scaling_factor = scaling_factor
+
+    def forward(self, x):
+        x = self.conv_transpose(x)
+        return fused_ops.fused_ops_cuda(x, self.bias, self.scaling_factor)

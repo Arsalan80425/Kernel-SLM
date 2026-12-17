@@ -1,0 +1,245 @@
+{
+  "hardware": "A100_80GB",
+  "runs": {
+    "qwen3_8b_base_level1_test": {
+      "precision": "fp32",
+      "level": 1,
+      "num_problems": 100,
+      "num_samples": 1,
+      "hidden_gated": false,
+      "pass_at_1": {
+        "compiled_rate": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "correctness_rate": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "fast_0": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "fast_1_0": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "fast_1_5": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "fast_2_0": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "gmsr": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "avg_speedup": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "memory_efficient_p": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "gmr": {
+          "mean": 1.0,
+          "std": 0.0
+        }
+      },
+      "best_of_n": {
+        "correctness_rate": 0.0,
+        "gmsr": 0.0,
+        "avg_speedup": 1.0,
+        "fast_p_0.0": 0.0,
+        "fast_p_0.5": 0.0,
+        "fast_p_0.8": 0.0,
+        "fast_p_1.0": 0.0,
+        "fast_p_1.5": 0.0,
+        "fast_p_2.0": 0.0
+      }
+    },
+    "qwen3_8b_base_level2_test": {
+      "precision": "fp32",
+      "level": 2,
+      "num_problems": 97,
+      "num_samples": 1,
+      "hidden_gated": false,
+      "pass_at_1": {
+        "compiled_rate": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "correctness_rate": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "fast_0": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "fast_1_0": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "fast_1_5": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "fast_2_0": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "gmsr": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "avg_speedup": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "memory_efficient_p": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "gmr": {
+          "mean": 1.0,
+          "std": 0.0
+        }
+      },
+      "best_of_n": {
+        "correctness_rate": 0.0,
+        "gmsr": 0.0,
+        "avg_speedup": 1.0,
+        "fast_p_0.0": 0.0,
+        "fast_p_0.5": 0.0,
+        "fast_p_0.8": 0.0,
+        "fast_p_1.0": 0.0,
+        "fast_p_1.5": 0.0,
+        "fast_p_2.0": 0.0
+      }
+    },
+    "qwen3_8b_base_level1_bf16_test": {
+      "precision": "bf16",
+      "level": 1,
+      "num_problems": 100,
+      "num_samples": 1,
+      "hidden_gated": false,
+      "pass_at_1": {
+        "compiled_rate": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "correctness_rate": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "fast_0": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "fast_1_0": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "fast_1_5": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "fast_2_0": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "gmsr": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "avg_speedup": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "memory_efficient_p": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "gmr": {
+          "mean": 1.0,
+          "std": 0.0
+        }
+      },
+      "best_of_n": {
+        "correctness_rate": 0.0,
+        "gmsr": 0.0,
+        "avg_speedup": 1.0,
+        "fast_p_0.0": 0.0,
+        "fast_p_0.5": 0.0,
+        "fast_p_0.8": 0.0,
+        "fast_p_1.0": 0.0,
+        "fast_p_1.5": 0.0,
+        "fast_p_2.0": 0.0
+      }
+    },
+    "qwen3_8b_base_level2_bf16_test": {
+      "precision": "bf16",
+      "level": 2,
+      "num_problems": 97,
+      "num_samples": 1,
+      "hidden_gated": false,
+      "pass_at_1": {
+        "compiled_rate": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "correctness_rate": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "fast_0": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "fast_1_0": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "fast_1_5": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "fast_2_0": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "gmsr": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "avg_speedup": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "memory_efficient_p": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "gmr": {
+          "mean": 1.0,
+          "std": 0.0
+        }
+      },
+      "best_of_n": {
+        "correctness_rate": 0.0,
+        "gmsr": 0.0,
+        "avg_speedup": 1.0,
+        "fast_p_0.0": 0.0,
+        "fast_p_0.5": 0.0,
+        "fast_p_0.8": 0.0,
+        "fast_p_1.0": 0.0,
+        "fast_p_1.5": 0.0,
+        "fast_p_2.0": 0.0
+      }
+    }
+  }
+}

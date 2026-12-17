@@ -1,0 +1,29 @@
+{
+  "model": "/workspace/checkpoints/final_merged",
+  "temperature": 0.0,
+  "enable_thinking": false,
+  "baseline": {
+    "n_queries": 20,
+    "mean_s": 9.9697,
+    "p50_s": 6.576,
+    "p95_s": 21.2858,
+    "mean_tokens": 858,
+    "tok_per_s": 86.06
+  },
+  "speculative_config": {
+    "method": "suffix",
+    "num_speculative_tokens": 8
+  },
+  "speculative": {
+    "n_queries": 20,
+    "mean_s": 3.7904,
+    "p50_s": 2.5863,
+    "p95_s": 9.7615,
+    "mean_tokens": 866.6,
+    "tok_per_s": 228.63,
+    "exact_text_match_rate": 0.45,
+    "exact_code_match_rate": 0.45,
+    "speedup_vs_baseline": 2.63
+  },
+  "speculative_error": null
+}

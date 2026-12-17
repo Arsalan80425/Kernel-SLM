@@ -1,0 +1,44 @@
+{
+  "eval_blacklist_files": 271,
+  "ast_isomorphism_remaining": 0,
+  "ngram_threshold": 0.3,
+  "synth_datasets": [
+    {
+      "input": "/workspace/data/curated/synth_train.jsonl",
+      "kept": 4199,
+      "reused": true
+    },
+    {
+      "input": "/workspace/data/curated/synth_val.jsonl",
+      "kept": 290,
+      "reused": true
+    }
+  ],
+  "external_curation": {
+    "cudaLLM_sft": {
+      "scanned": 1400,
+      "decontam_clean": 840,
+      "ast_ok": 420,
+      "gpu_attempted": 420,
+      "gpu_verified_fast": 318,
+      "rejected": 560
+    },
+    "cudaLLM_rl": {
+      "scanned": 977,
+      "decontam_clean": 840,
+      "rejected": 129
+    },
+    "KernelBook": {
+      "scanned": 18162,
+      "decontam_clean": 15577,
+      "non_inductor_triton": 0,
+      "gpu_attempted": 0,
+      "gpu_verified_fast": 0,
+      "rejected": 2585
+    }
+  },
+  "outputs": {
+    "sft_real_verified": 491,
+    "real_prompts": 2400
+  }
+}

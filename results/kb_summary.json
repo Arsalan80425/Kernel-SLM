@@ -1,0 +1,845 @@
+{
+  "hardware": "A100_80GB",
+  "runs": {
+    "qwen3_8b_base_level1_test": {
+      "precision": "fp32",
+      "level": 1,
+      "num_problems": 100,
+      "num_samples": 1,
+      "hidden_gated": false,
+      "pass_at_1": {
+        "compiled_rate": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "correctness_rate": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "fast_0": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "fast_1_0": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "fast_1_5": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "fast_2_0": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "gmsr": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "avg_speedup": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "memory_efficient_p": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "gmr": {
+          "mean": 1.0,
+          "std": 0.0
+        }
+      },
+      "best_of_n": {
+        "correctness_rate": 0.0,
+        "gmsr": 0.0,
+        "avg_speedup": 1.0,
+        "fast_p_0.0": 0.0,
+        "fast_p_0.5": 0.0,
+        "fast_p_0.8": 0.0,
+        "fast_p_1.0": 0.0,
+        "fast_p_1.5": 0.0,
+        "fast_p_2.0": 0.0
+      }
+    },
+    "qwen3_8b_base_level2_test": {
+      "precision": "fp32",
+      "level": 2,
+      "num_problems": 97,
+      "num_samples": 1,
+      "hidden_gated": false,
+      "pass_at_1": {
+        "compiled_rate": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "correctness_rate": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "fast_0": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "fast_1_0": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "fast_1_5": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "fast_2_0": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "gmsr": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "avg_speedup": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "memory_efficient_p": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "gmr": {
+          "mean": 1.0,
+          "std": 0.0
+        }
+      },
+      "best_of_n": {
+        "correctness_rate": 0.0,
+        "gmsr": 0.0,
+        "avg_speedup": 1.0,
+        "fast_p_0.0": 0.0,
+        "fast_p_0.5": 0.0,
+        "fast_p_0.8": 0.0,
+        "fast_p_1.0": 0.0,
+        "fast_p_1.5": 0.0,
+        "fast_p_2.0": 0.0
+      }
+    },
+    "qwen3_8b_sft_level1_test": {
+      "precision": "fp32",
+      "level": 1,
+      "num_problems": 100,
+      "num_samples": 1,
+      "hidden_gated": true,
+      "pass_at_1": {
+        "compiled_rate": {
+          "mean": 0.6,
+          "std": 0.0
+        },
+        "correctness_rate": {
+          "mean": 0.21,
+          "std": 0.0
+        },
+        "fast_0": {
+          "mean": 0.21,
+          "std": 0.0
+        },
+        "fast_1_0": {
+          "mean": 0.04,
+          "std": 0.0
+        },
+        "fast_1_5": {
+          "mean": 0.04,
+          "std": 0.0
+        },
+        "fast_2_0": {
+          "mean": 0.03,
+          "std": 0.0
+        },
+        "gmsr": {
+          "mean": 0.5138,
+          "std": 0.0
+        },
+        "avg_speedup": {
+          "mean": 1.0476,
+          "std": 0.0
+        },
+        "memory_efficient_p": {
+          "mean": 0.21,
+          "std": 0.0
+        },
+        "gmr": {
+          "mean": 0.908,
+          "std": 0.0
+        }
+      },
+      "best_of_n": {
+        "correctness_rate": 0.21,
+        "gmsr": 0.5138,
+        "avg_speedup": 1.0476,
+        "fast_p_0.0": 0.21,
+        "fast_p_0.5": 0.16,
+        "fast_p_0.8": 0.14,
+        "fast_p_1.0": 0.04,
+        "fast_p_1.5": 0.04,
+        "fast_p_2.0": 0.03
+      }
+    },
+    "qwen3_8b_sft_level2_test": {
+      "precision": "fp32",
+      "level": 2,
+      "num_problems": 97,
+      "num_samples": 1,
+      "hidden_gated": true,
+      "pass_at_1": {
+        "compiled_rate": {
+          "mean": 0.4845,
+          "std": 0.0
+        },
+        "correctness_rate": {
+          "mean": 0.0515,
+          "std": 0.0
+        },
+        "fast_0": {
+          "mean": 0.0515,
+          "std": 0.0
+        },
+        "fast_1_0": {
+          "mean": 0.0412,
+          "std": 0.0
+        },
+        "fast_1_5": {
+          "mean": 0.0206,
+          "std": 0.0
+        },
+        "fast_2_0": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "gmsr": {
+          "mean": 0.9261,
+          "std": 0.0
+        },
+        "avg_speedup": {
+          "mean": 1.0141,
+          "std": 0.0
+        },
+        "memory_efficient_p": {
+          "mean": 0.0412,
+          "std": 0.0
+        },
+        "gmr": {
+          "mean": 0.9853,
+          "std": 0.0
+        }
+      },
+      "best_of_n": {
+        "correctness_rate": 0.0515,
+        "gmsr": 0.9261,
+        "avg_speedup": 1.0141,
+        "fast_p_0.0": 0.0515,
+        "fast_p_0.5": 0.0412,
+        "fast_p_0.8": 0.0412,
+        "fast_p_1.0": 0.0412,
+        "fast_p_1.5": 0.0206,
+        "fast_p_2.0": 0.0
+      }
+    },
+    "qwen3_8b_rl_direct_level1_test": {
+      "precision": "fp32",
+      "level": 1,
+      "num_problems": 100,
+      "num_samples": 1,
+      "hidden_gated": true,
+      "pass_at_1": {
+        "compiled_rate": {
+          "mean": 0.61,
+          "std": 0.0
+        },
+        "correctness_rate": {
+          "mean": 0.19,
+          "std": 0.0
+        },
+        "fast_0": {
+          "mean": 0.19,
+          "std": 0.0
+        },
+        "fast_1_0": {
+          "mean": 0.04,
+          "std": 0.0
+        },
+        "fast_1_5": {
+          "mean": 0.02,
+          "std": 0.0
+        },
+        "fast_2_0": {
+          "mean": 0.02,
+          "std": 0.0
+        },
+        "gmsr": {
+          "mean": 0.5707,
+          "std": 0.0
+        },
+        "avg_speedup": {
+          "mean": 1.0241,
+          "std": 0.0
+        },
+        "memory_efficient_p": {
+          "mean": 0.19,
+          "std": 0.0
+        },
+        "gmr": {
+          "mean": 0.9195,
+          "std": 0.0
+        }
+      },
+      "best_of_n": {
+        "correctness_rate": 0.19,
+        "gmsr": 0.5707,
+        "avg_speedup": 1.0241,
+        "fast_p_0.0": 0.19,
+        "fast_p_0.5": 0.15,
+        "fast_p_0.8": 0.13,
+        "fast_p_1.0": 0.04,
+        "fast_p_1.5": 0.02,
+        "fast_p_2.0": 0.02
+      }
+    },
+    "qwen3_8b_rl_direct_level2_test": {
+      "precision": "fp32",
+      "level": 2,
+      "num_problems": 97,
+      "num_samples": 1,
+      "hidden_gated": true,
+      "pass_at_1": {
+        "compiled_rate": {
+          "mean": 0.5052,
+          "std": 0.0
+        },
+        "correctness_rate": {
+          "mean": 0.0206,
+          "std": 0.0
+        },
+        "fast_0": {
+          "mean": 0.0206,
+          "std": 0.0
+        },
+        "fast_1_0": {
+          "mean": 0.0206,
+          "std": 0.0
+        },
+        "fast_1_5": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "fast_2_0": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "gmsr": {
+          "mean": 1.2623,
+          "std": 0.0
+        },
+        "avg_speedup": {
+          "mean": 1.0048,
+          "std": 0.0
+        },
+        "memory_efficient_p": {
+          "mean": 0.0206,
+          "std": 0.0
+        },
+        "gmr": {
+          "mean": 0.9932,
+          "std": 0.0
+        }
+      },
+      "best_of_n": {
+        "correctness_rate": 0.0206,
+        "gmsr": 1.2623,
+        "avg_speedup": 1.0048,
+        "fast_p_0.0": 0.0206,
+        "fast_p_0.5": 0.0206,
+        "fast_p_0.8": 0.0206,
+        "fast_p_1.0": 0.0206,
+        "fast_p_1.5": 0.0,
+        "fast_p_2.0": 0.0
+      }
+    },
+    "qwen3_8b_rl_level1_test": {
+      "precision": "fp32",
+      "level": 1,
+      "num_problems": 100,
+      "num_samples": 5,
+      "hidden_gated": true,
+      "pass_at_1": {
+        "compiled_rate": {
+          "mean": 0.528,
+          "std": 0.0387
+        },
+        "correctness_rate": {
+          "mean": 0.188,
+          "std": 0.0204
+        },
+        "fast_0": {
+          "mean": 0.188,
+          "std": 0.0204
+        },
+        "fast_1_0": {
+          "mean": 0.036,
+          "std": 0.0049
+        },
+        "fast_1_5": {
+          "mean": 0.034,
+          "std": 0.0049
+        },
+        "fast_2_0": {
+          "mean": 0.03,
+          "std": 0.0063
+        },
+        "gmsr": {
+          "mean": 0.3905,
+          "std": 0.0821
+        },
+        "avg_speedup": {
+          "mean": 1.0459,
+          "std": 0.0095
+        },
+        "memory_efficient_p": {
+          "mean": 0.188,
+          "std": 0.0204
+        },
+        "gmr": {
+          "mean": 0.9147,
+          "std": 0.0085
+        }
+      },
+      "best_of_n": {
+        "correctness_rate": 0.29,
+        "gmsr": 0.2154,
+        "avg_speedup": 1.0707,
+        "fast_p_0.0": 0.29,
+        "fast_p_0.5": 0.16,
+        "fast_p_0.8": 0.16,
+        "fast_p_1.0": 0.06,
+        "fast_p_1.5": 0.05,
+        "fast_p_2.0": 0.04
+      }
+    },
+    "qwen3_8b_rl_level2_test": {
+      "precision": "fp32",
+      "level": 2,
+      "num_problems": 97,
+      "num_samples": 5,
+      "hidden_gated": true,
+      "pass_at_1": {
+        "compiled_rate": {
+          "mean": 0.4619,
+          "std": 0.0329
+        },
+        "correctness_rate": {
+          "mean": 0.0515,
+          "std": 0.0277
+        },
+        "fast_0": {
+          "mean": 0.0515,
+          "std": 0.0277
+        },
+        "fast_1_0": {
+          "mean": 0.0412,
+          "std": 0.0184
+        },
+        "fast_1_5": {
+          "mean": 0.0062,
+          "std": 0.0082
+        },
+        "fast_2_0": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "gmsr": {
+          "mean": 0.8244,
+          "std": 0.3323
+        },
+        "avg_speedup": {
+          "mean": 1.0072,
+          "std": 0.0041
+        },
+        "memory_efficient_p": {
+          "mean": 0.0247,
+          "std": 0.0168
+        },
+        "gmr": {
+          "mean": 1.0023,
+          "std": 0.0121
+        }
+      },
+      "best_of_n": {
+        "correctness_rate": 0.1856,
+        "gmsr": 1.0295,
+        "avg_speedup": 1.0318,
+        "fast_p_0.0": 0.1856,
+        "fast_p_0.5": 0.1753,
+        "fast_p_0.8": 0.1753,
+        "fast_p_1.0": 0.1649,
+        "fast_p_1.5": 0.0309,
+        "fast_p_2.0": 0.0
+      }
+    },
+    "qwen3_8b_base_level1_bf16_test": {
+      "precision": "bf16",
+      "level": 1,
+      "num_problems": 100,
+      "num_samples": 1,
+      "hidden_gated": false,
+      "pass_at_1": {
+        "compiled_rate": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "correctness_rate": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "fast_0": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "fast_1_0": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "fast_1_5": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "fast_2_0": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "gmsr": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "avg_speedup": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "memory_efficient_p": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "gmr": {
+          "mean": 1.0,
+          "std": 0.0
+        }
+      },
+      "best_of_n": {
+        "correctness_rate": 0.0,
+        "gmsr": 0.0,
+        "avg_speedup": 1.0,
+        "fast_p_0.0": 0.0,
+        "fast_p_0.5": 0.0,
+        "fast_p_0.8": 0.0,
+        "fast_p_1.0": 0.0,
+        "fast_p_1.5": 0.0,
+        "fast_p_2.0": 0.0
+      }
+    },
+    "qwen3_8b_base_level2_bf16_test": {
+      "precision": "bf16",
+      "level": 2,
+      "num_problems": 97,
+      "num_samples": 1,
+      "hidden_gated": false,
+      "pass_at_1": {
+        "compiled_rate": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "correctness_rate": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "fast_0": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "fast_1_0": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "fast_1_5": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "fast_2_0": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "gmsr": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "avg_speedup": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "memory_efficient_p": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "gmr": {
+          "mean": 1.0,
+          "std": 0.0
+        }
+      },
+      "best_of_n": {
+        "correctness_rate": 0.0,
+        "gmsr": 0.0,
+        "avg_speedup": 1.0,
+        "fast_p_0.0": 0.0,
+        "fast_p_0.5": 0.0,
+        "fast_p_0.8": 0.0,
+        "fast_p_1.0": 0.0,
+        "fast_p_1.5": 0.0,
+        "fast_p_2.0": 0.0
+      }
+    },
+    "qwen3_8b_sft_level1_bf16_test": {
+      "precision": "bf16",
+      "level": 1,
+      "num_problems": 100,
+      "num_samples": 1,
+      "hidden_gated": false,
+      "pass_at_1": {
+        "compiled_rate": {
+          "mean": 0.65,
+          "std": 0.0
+        },
+        "correctness_rate": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "fast_0": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "fast_1_0": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "fast_1_5": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "fast_2_0": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "gmsr": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "avg_speedup": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "memory_efficient_p": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "gmr": {
+          "mean": 1.0,
+          "std": 0.0
+        }
+      },
+      "best_of_n": {
+        "correctness_rate": 0.0,
+        "gmsr": 0.0,
+        "avg_speedup": 1.0,
+        "fast_p_0.0": 0.0,
+        "fast_p_0.5": 0.0,
+        "fast_p_0.8": 0.0,
+        "fast_p_1.0": 0.0,
+        "fast_p_1.5": 0.0,
+        "fast_p_2.0": 0.0
+      }
+    },
+    "qwen3_8b_sft_level2_bf16_test": {
+      "precision": "bf16",
+      "level": 2,
+      "num_problems": 97,
+      "num_samples": 1,
+      "hidden_gated": false,
+      "pass_at_1": {
+        "compiled_rate": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "correctness_rate": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "fast_0": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "fast_1_0": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "fast_1_5": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "fast_2_0": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "gmsr": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "avg_speedup": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "memory_efficient_p": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "gmr": {
+          "mean": 1.0,
+          "std": 0.0
+        }
+      },
+      "best_of_n": {
+        "correctness_rate": 0.0,
+        "gmsr": 0.0,
+        "avg_speedup": 1.0,
+        "fast_p_0.0": 0.0,
+        "fast_p_0.5": 0.0,
+        "fast_p_0.8": 0.0,
+        "fast_p_1.0": 0.0,
+        "fast_p_1.5": 0.0,
+        "fast_p_2.0": 0.0
+      }
+    },
+    "qwen3_8b_rl_direct_level1_bf16_test": {
+      "precision": "bf16",
+      "level": 1,
+      "num_problems": 100,
+      "num_samples": 1,
+      "hidden_gated": false,
+      "pass_at_1": {
+        "compiled_rate": {
+          "mean": 0.78,
+          "std": 0.0
+        },
+        "correctness_rate": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "fast_0": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "fast_1_0": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "fast_1_5": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "fast_2_0": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "gmsr": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "avg_speedup": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "memory_efficient_p": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "gmr": {
+          "mean": 1.0,
+          "std": 0.0
+        }
+      },
+      "best_of_n": {
+        "correctness_rate": 0.0,
+        "gmsr": 0.0,
+        "avg_speedup": 1.0,
+        "fast_p_0.0": 0.0,
+        "fast_p_0.5": 0.0,
+        "fast_p_0.8": 0.0,
+        "fast_p_1.0": 0.0,
+        "fast_p_1.5": 0.0,
+        "fast_p_2.0": 0.0
+      }
+    },
+    "qwen3_8b_rl_direct_level2_bf16_test": {
+      "precision": "bf16",
+      "level": 2,
+      "num_problems": 97,
+      "num_samples": 1,
+      "hidden_gated": false,
+      "pass_at_1": {
+        "compiled_rate": {
+          "mean": 0.6186,
+          "std": 0.0
+        },
+        "correctness_rate": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "fast_0": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "fast_1_0": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "fast_1_5": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "fast_2_0": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "gmsr": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "avg_speedup": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "memory_efficient_p": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "gmr": {
+          "mean": 1.0,
+          "std": 0.0
+        }
+      },
+      "best_of_n": {
+        "correctness_rate": 0.0,
+        "gmsr": 0.0,
+        "avg_speedup": 1.0,
+        "fast_p_0.0": 0.0,
+        "fast_p_0.5": 0.0,
+        "fast_p_0.8": 0.0,
+        "fast_p_1.0": 0.0,
+        "fast_p_1.5": 0.0,
+        "fast_p_2.0": 0.0
+      }
+    }
+  }
+}

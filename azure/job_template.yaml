@@ -1,0 +1,54 @@
+location: westus3
+properties:
+  environmentId: /subscriptions/${AZURE_SUBSCRIPTION_ID}/resourceGroups/${AZURE_RESOURCE_GROUP}/providers/Microsoft.App/managedEnvironments/${AZURE_CONTAINER_ENV}
+  workloadProfileName: a100
+  configuration:
+    triggerType: Manual
+    replicaTimeout: ${REPLICA_TIMEOUT}
+    replicaRetryLimit: 0
+    manualTriggerConfig:
+      parallelism: 1
+      replicaCompletionCount: 1
+    registries:
+      - server: ${ACR_LOGIN_SERVER}
+        username: ${ACR_USERNAME}
+        passwordSecretRef: acr-password
+    secrets:
+      - name: acr-password
+        value: ${ACR_PASSWORD}
+  template:
+    containers:
+      - name: ${JOB_NAME}
+        image: ${IMAGE_REF}
+        command:
+          - /bin/bash
+          - -c
+        args:
+          - ${CONTAINER_CMD}
+        resources:
+          cpu: 24.0
+          memory: 220Gi
+        env:
+          - name: HOME
+            value: /workspace
+          - name: PATH
+            value: /opt/venv/bin:/usr/local/cuda/bin:/usr/local/nvidia/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+          - name: HF_HOME
+            value: /workspace/.cache/huggingface
+          - name: HF_DATASETS_CACHE
+            value: /tmp/hf_datasets_cache
+          - name: TRITON_CACHE_DIR
+            value: /tmp/triton_cache
+          - name: TORCH_EXTENSIONS_DIR
+            value: /tmp/torch_extensions
+          - name: PYTHONUNBUFFERED
+            value: "1"
+          - name: PYTHONPATH
+            value: /workspace/src
+        volumeMounts:
+          - volumeName: workspace-vol
+            mountPath: /workspace
+    volumes:
+      - name: workspace-vol
+        storageType: AzureFile
+        storageName: ${AZURE_STORAGE_NAME}

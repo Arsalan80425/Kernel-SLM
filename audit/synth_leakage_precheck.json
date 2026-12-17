@@ -1,0 +1,29 @@
+{
+  "eval_blacklist_files": 271,
+  "ast_isomorphism_remaining": 0,
+  "ngram_threshold": 0.3,
+  "datasets": [
+    {
+      "input": "C:\\Users\\arsal\\.gemini\\antigravity\\brain\\72f8aaa4-8b1e-43e2-aeb0-90b9174d9b0a\\scratch\\synth_audit\\train.jsonl",
+      "scanned": 4000,
+      "kept": 3281,
+      "rejected_total": 719,
+      "rejected_ast_isomorphic": 0,
+      "rejected_ngram_ge_0.30": 298,
+      "rejected_op_sig": 421,
+      "max_clean_8gram_overlap": 0.2667,
+      "clean_output": "C:\\Users\\arsal\\.gemini\\antigravity\\brain\\72f8aaa4-8b1e-43e2-aeb0-90b9174d9b0a\\scratch\\synth_clean\\train.jsonl"
+    },
+    {
+      "input": "C:\\Users\\arsal\\.gemini\\antigravity\\brain\\72f8aaa4-8b1e-43e2-aeb0-90b9174d9b0a\\scratch\\synth_audit\\val.jsonl",
+      "scanned": 300,
+      "kept": 229,
+      "rejected_total": 71,
+      "rejected_ast_isomorphic": 0,
+      "rejected_ngram_ge_0.30": 31,
+      "rejected_op_sig": 40,
+      "max_clean_8gram_overlap": 0.2656,
+      "clean_output": "C:\\Users\\arsal\\.gemini\\antigravity\\brain\\72f8aaa4-8b1e-43e2-aeb0-90b9174d9b0a\\scratch\\synth_clean\\val.jsonl"
+    }
+  ]
+}

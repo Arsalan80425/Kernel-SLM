@@ -1,0 +1,51 @@
+{
+  "best_checkpoint": "checkpoint-60",
+  "best_score": 0.7762,
+  "candidates": {
+    "checkpoint-20": {
+      "best_mode": "think",
+      "score": 0.6977,
+      "compiled_rate": 0.7667,
+      "correct_rate": 0.1667,
+      "fast_p_rate": 0.1667,
+      "mean_speedup_correct": 2.8092,
+      "latency": {
+        "gen_wall_s": 41.41,
+        "mean_gen_s": 0.69,
+        "mean_tokens": 1083.3,
+        "p50_tokens": 938,
+        "p95_tokens": 1797
+      }
+    },
+    "checkpoint-40": {
+      "best_mode": "think",
+      "score": 0.7055,
+      "compiled_rate": 0.8,
+      "correct_rate": 0.1667,
+      "fast_p_rate": 0.1667,
+      "mean_speedup_correct": 2.8878,
+      "latency": {
+        "gen_wall_s": 41.1,
+        "mean_gen_s": 0.685,
+        "mean_tokens": 1060.4,
+        "p50_tokens": 982,
+        "p95_tokens": 2560
+      }
+    },
+    "checkpoint-60": {
+      "best_mode": "think",
+      "score": 0.7762,
+      "compiled_rate": 0.8667,
+      "correct_rate": 0.1667,
+      "fast_p_rate": 0.1667,
+      "mean_speedup_correct": 3.5945,
+      "latency": {
+        "gen_wall_s": 42.68,
+        "mean_gen_s": 0.711,
+        "mean_tokens": 1173.3,
+        "p50_tokens": 1068,
+        "p95_tokens": 1929
+      }
+    }
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "base": {
+    "l1": {
+      "verified": 0.0,
+      "fast": "0.0%",
+      "gmsr": "0.00x",
+      "compile": "0.0%",
+      "pass1": "0.0%"
+    },
+    "l2": {
+      "verified": 0.0,
+      "fast": "0.0%",
+      "gmsr": "0.00x",
+      "compile": "0.0%",
+      "pass1": "0.0%"
+    }
+  },
+  "sft": {
+    "l1": {
+      "verified": 21.0,
+      "fast": "4.0%",
+      "gmsr": "0.51x",
+      "compile": "60.0%",
+      "pass1": "21.0%"
+    },
+    "l2": {
+      "verified": 5.2,
+      "fast": "4.1%",
+      "gmsr": "0.93x",
+      "compile": "48.5%",
+      "pass1": "5.2%"
+    }
+  },
+  "rl_direct": {
+    "l1": {
+      "verified": 19.0,
+      "fast": "4.0%",
+      "gmsr": "0.57x",
+      "compile": "61.0%",
+      "pass1": "19.0%"
+    },
+    "l2": {
+      "verified": 2.1,
+      "fast": "2.1%",
+      "gmsr": "1.26x",
+      "compile": "50.5%",
+      "pass1": "2.1%"
+    }
+  },
+  "rl": {
+    "l1": {
+      "verified": 29.0,
+      "fast": "6.0%",
+      "gmsr": "0.22x",
+      "compile": "52.8%",
+      "pass1": "18.8%"
+    },
+    "l2": {
+      "verified": 18.6,
+      "fast": "16.5%",
+      "gmsr": "1.03x",
+      "compile": "46.2%",
+      "pass1": "5.2%"
+    }
+  },
+  "audit": {
+    "scanned": 19562,
+    "clones": 0,
+    "tasks": 271,
+    "threshold": "0.30"
+  },
+  "serving": {
+    "suffix": 8,
+    "rate": [
+      86.1,
+      228.6
+    ],
+    "time": [
+      "9.97s",
+      "3.79s"
+    ],
+    "gain": "2.63x",
+    "match": 0.45,
+    "n": 20
+  },
+  "kernel": "__global__ void gelu_kernel(const float* input, float* output, int num_elements) {\n    const int idx = blockIdx.x * blockDim.x + threadIdx.x;\n    if (idx < num_elements) {\n        float x = input[idx];\n        float x3 = x * x * x;\n        float tanh_arg = sqrt(2.0f / M_PI) * (x + 0.044715f * x3);\n        float tanh_val = tanhf(tanh_arg);\n        output[idx] = 0.5f * x * (1.0f + tanh_val);\n    }\n}",
+  "examples": [
+    {
+      "name": "88_MinGPTNewGelu.py",
+      "time": "0.381ms",
+      "ref": "2.920ms",
+      "gain": "7.66x"
+    },
+    {
+      "name": "57_Conv2d_ReLU_HardSwish.py",
+      "time": "3.890ms",
+      "ref": "6.580ms",
+      "gain": "1.69x"
+    }
+  ]
+}

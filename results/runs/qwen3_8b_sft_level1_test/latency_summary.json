@@ -1,0 +1,9 @@
+{
+  "run_name": "qwen3_8b_sft_level1_test",
+  "num_queries": 100,
+  "gen_wall_s": 59.55,
+  "mean_gen_s": 0.595,
+  "mean_tokens": 1434.5,
+  "p50_tokens": 1403,
+  "p95_tokens": 2560
+}

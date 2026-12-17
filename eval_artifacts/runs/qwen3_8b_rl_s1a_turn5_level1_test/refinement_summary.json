@@ -1,0 +1,94 @@
+{
+  "level": 1,
+  "completed_turns": 3,
+  "total": 17,
+  "solved": 9,
+  "fast_1_0": 2,
+  "per_problem": {
+    "1": {
+      "solved": true,
+      "best_speedup": 0.0184,
+      "turn_solved": 2
+    },
+    "2": {
+      "solved": false,
+      "best_speedup": 0.0,
+      "turn_solved": null
+    },
+    "3": {
+      "solved": false,
+      "best_speedup": 0.0,
+      "turn_solved": null
+    },
+    "4": {
+      "solved": false,
+      "best_speedup": 0.0,
+      "turn_solved": null
+    },
+    "5": {
+      "solved": true,
+      "best_speedup": 0.9222,
+      "turn_solved": 1
+    },
+    "6": {
+      "solved": false,
+      "best_speedup": 0.0,
+      "turn_solved": null
+    },
+    "7": {
+      "solved": true,
+      "best_speedup": 0.0591,
+      "turn_solved": 3
+    },
+    "8": {
+      "solved": false,
+      "best_speedup": 0.0,
+      "turn_solved": null
+    },
+    "9": {
+      "solved": false,
+      "best_speedup": 0.0,
+      "turn_solved": null
+    },
+    "10": {
+      "solved": true,
+      "best_speedup": 0.0241,
+      "turn_solved": 1
+    },
+    "11": {
+      "solved": true,
+      "best_speedup": 0.0326,
+      "turn_solved": 1
+    },
+    "12": {
+      "solved": true,
+      "best_speedup": 9.1667,
+      "turn_solved": 1
+    },
+    "13": {
+      "solved": true,
+      "best_speedup": 0.0184,
+      "turn_solved": 3
+    },
+    "14": {
+      "solved": true,
+      "best_speedup": 0.019,
+      "turn_solved": 2
+    },
+    "15": {
+      "solved": true,
+      "best_speedup": 11.4,
+      "turn_solved": 2
+    },
+    "16": {
+      "solved": false,
+      "best_speedup": 0.0,
+      "turn_solved": null
+    },
+    "17": {
+      "solved": false,
+      "best_speedup": 0.0,
+      "turn_solved": null
+    }
+  }
+}

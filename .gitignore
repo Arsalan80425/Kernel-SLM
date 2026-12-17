@@ -1,0 +1,36 @@
+# Python / Pytest / Caches
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+.env
+
+# Model weights & checkpoints (hosted on Hugging Face: Arsalan804/kernel-slm-qwen3-8b)
+checkpoints/
+*.safetensors
+*.bin
+*.pt
+*.pth
+
+# Public external parquets & upstream KernelBench-Verified checkout
+data/external/
+*.parquet
+eval/kernel_bench_verified/
+_eval_bundle.tar.gz
+
+# Node / Remotion build artifacts & heavy binary media renders
+video/node_modules/
+video/.remotion/
+video/.review/
+video/out/
+video/public/
+*.mp4
+*.wav
+
+# Logs & superseded partial eval shard artifacts
+*.log
+eval_artifacts/runs/qwen3_8b_rl_level1_test_s2/
+eval_artifacts/runs/qwen3_8b_rl_s1_turn5_level1_test/
+eval_artifacts/runs/qwen3_8b_rl_turn5_level1_test/
